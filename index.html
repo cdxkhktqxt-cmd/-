@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04120c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="驭鬼者协会 · 全球灵异事件处理总部 · 内部指挥系统">
+  <title>驭鬼者协会 · 全球灵异事件处理总部</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306150d'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2363e6a2' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='19' fill='none' stroke='%2363e6a2' stroke-width='1.2' opacity='.7'/%3E%3Cpath d='M13 32h38' stroke='%2363e6a2' stroke-width='1.2' opacity='.7'/%3E%3Ccircle cx='32' cy='32' r='3.6' fill='%23e04652'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SVG SPRITE ============ -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-emblem" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="50" r="45" stroke-width="1.1" opacity=".7"/>
+        <circle cx="50" cy="50" r="40.5" stroke-width=".55" stroke-dasharray="1 4.5" opacity=".8"/>
+        <g opacity=".92">
+          <path d="M28 82C16 71 13 47 24 29" stroke-width="1.2"/>
+          <path d="M25 70c-5.5-.8-9.4-4.5-10.2-9.4 5.6.2 9.6 3.8 10.2 9.4Z" stroke-width=".8"/>
+          <path d="M21.5 58c-5.4-1.6-8.5-5.8-8.5-10.8 5.2 1.2 8.6 5.2 8.5 10.8Z" stroke-width=".8"/>
+          <path d="M21 46c-4.8-2.6-7-7.4-6-12.4 4.7 2.3 7.2 6.8 6 12.4Z" stroke-width=".8"/>
+          <path d="M24 34c-3.5-4.2-3.6-9.2-1-13.7 3.3 3.8 3.8 8.8 1 13.7Z" stroke-width=".8"/>
+          <path d="M30 24.5c-1.3-5.2 1-9.7 5-12.2.8 5-1.2 9.5-5 12.2Z" stroke-width=".8"/>
+        </g>
+        <g opacity=".92" transform="translate(100 0) scale(-1 1)">
+          <path d="M28 82C16 71 13 47 24 29" stroke-width="1.2"/>
+          <path d="M25 70c-5.5-.8-9.4-4.5-10.2-9.4 5.6.2 9.6 3.8 10.2 9.4Z" stroke-width=".8"/>
+          <path d="M21.5 58c-5.4-1.6-8.5-5.8-8.5-10.8 5.2 1.2 8.6 5.2 8.5 10.8Z" stroke-width=".8"/>
+          <path d="M21 46c-4.8-2.6-7-7.4-6-12.4 4.7 2.3 7.2 6.8 6 12.4Z" stroke-width=".8"/>
+          <path d="M24 34c-3.5-4.2-3.6-9.2-1-13.7 3.3 3.8 3.8 8.8 1 13.7Z" stroke-width=".8"/>
+          <path d="M30 24.5c-1.3-5.2 1-9.7 5-12.2.8 5-1.2 9.5-5 12.2Z" stroke-width=".8"/>
+        </g>
+        <circle cx="50" cy="48" r="21" stroke-width="1.1"/>
+        <ellipse cx="50" cy="48" rx="9.3" ry="21" stroke-width=".8" opacity=".85"/>
+        <path d="M29.5 41.5c7.5 3.7 33.5 3.7 41 0M29.5 54.5c7.5-3.7 33.5-3.7 41 0" stroke-width=".7" opacity=".65"/>
+        <path d="M50 27v42" stroke-width=".55" opacity=".5"/>
+        <path d="M38.5 36.5c4-4.2 8.5-3.8 10.4-.2 1.8 3.4.2 6.7-2.7 8.5l-3.7 2.8-3.6-3.1c-2.6-2.2-2.4-5.6-.4-8Z" fill="currentColor" fill-opacity=".16" stroke="none"/>
+        <path d="M58.5 48.8c3.1-2.2 6.6-1.5 8.2 1.2 1.4 2.4.3 4.9-2 6.2l-3 1.8-2.9-2.3c-2.2-1.7-2.5-4.7-.3-6.9Z" fill="currentColor" fill-opacity=".13" stroke="none"/>
+        <path d="M50 10.5c2.8 4.4 4.4 7.5 4.4 10.1a4.4 4.4 0 0 1-8.8 0c0-1.7.9-3.4 2.7-5.4-.1 1.9.3 3 1.2 3.6.4-2.6.5-5.2.5-8.3Z" fill="currentColor" stroke="none" opacity=".8"/>
+        <circle cx="50" cy="48" r="6.5" stroke="#d8434f" stroke-width=".7" opacity=".5"/>
+        <circle cx="50" cy="48" r="2.7" fill="#d8434f" stroke="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.7A10.6 10.6 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 0 1-2.6 3.1M6.1 6.8A17 17 0 0 0 2.5 12S6 17.5 12 17.5c1.4 0 2.6-.3 3.7-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9l4 6M21 9l-4 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M9 12h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11.5 11.5 0 0 0 0 16M20 4a11.5 11.5 0 0 1 0 16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  </svg>
+
+  <!-- ============================================================
+       SCREEN 1 · 网络错误
+  ============================================================= -->
+  <section class="screen screen-error is-active" id="screen-error" aria-labelledby="error-title">
+    <div class="error-dotfield" aria-hidden="true"></div>
+    <div class="error-rail error-rail-l" aria-hidden="true">G.H.Q. INTERNAL NETWORK · CLASSIFIED</div>
+    <div class="error-rail error-rail-r" aria-hidden="true">SIGNAL LOST · SIGNAL LOST · SIGNAL LOST</div>
+
+    <header class="error-topbar">
+      <div class="error-brand">
+        <svg class="brand-emblem" aria-hidden="true"><use href="#i-emblem"></use></svg>
+        <div>
+          <b>G.H.Q. GHOST PROTOCOL</b>
+          <span>全球灵异事件处理总部 · 灵异档案终端</span>
+        </div>
+      </div>
+      <div class="error-lang" aria-hidden="true"><span class="is-active">简体中文</span><span>English</span></div>
+    </header>
+
+    <main class="error-main">
+      <div class="error-card" id="error-card">
+        <span class="paper-stamp error-stamp">绝密</span>
+        <div class="error-emblem-wrap" aria-hidden="true">
+          <svg class="error-emblem"><use href="#i-emblem"></use></svg>
+        </div>
+        <p class="error-eyebrow">G.H.Q. INTERNAL NETWORK · 灵契链路异常</p>
+        <h1 class="error-title" id="error-title" data-text="网络错误">网络错误</h1>
+        <p class="error-en">N E T W O R K&nbsp;&nbsp; E R R O R</p>
+
+        <div class="corrupt-panel" id="corrupt-panel" aria-label="损坏的中继数据">
+          <div class="corrupt-head">
+            <span>RETURN_DATA // NODE HQ-07</span>
+            <span class="corrupt-status" id="corrupt-status">DATA CORRUPTED</span>
+          </div>
+          <div class="corrupt-body" id="corrupt-body"></div>
+          <div class="corrupt-foot"><span id="corrupt-progress">SIGNAL LOST · RETRY 03</span><span class="corrupt-cursor">█</span></div>
+        </div>
+
+        <div class="error-meta">
+          <span>ERR_CODE: <b>NETWORK_UNREACHABLE</b></span>
+          <i></i>
+          <span>NODE: <b>0x0928</b></span>
+          <i></i>
+          <span id="retry-count">RECONNECT FAILED ×3</span>
+        </div>
+
+        <p class="error-desc">与总部内网的灵契链路已断开，本地监测数据发生不可逆损坏。<br>请刷新以重新签署灵契，接入全球指挥系统。</p>
+
+        <button class="btn-reconnect" id="refresh-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <span class="btn-reconnect-label"><b>刷新连接</b><em>RECONNECT TO G.H.Q.</em></span>
+          <span class="btn-reconnect-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="error-note">重连期间请勿关闭页面 · 未同步档案将在接入后校验完整性</p>
+      </div>
+    </main>
+
+    <footer class="error-footer">
+      <span>机密系统 · 未经授权禁止访问 · v2.0 · © 2026 G.H.Q. COMMAND</span>
+      <span>本站内容仅供娱乐，所有内容均为虚构，请勿当真</span>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 2 · 登录
+  ============================================================= -->
+  <section class="screen screen-login" id="screen-login" aria-labelledby="login-title" hidden>
+    <canvas class="login-rain" id="login-rain" aria-hidden="true"></canvas>
+    <div class="login-grid" aria-hidden="true"></div>
+    <div class="login-ambient" aria-hidden="true">
+      <span style="--x:7%;--y:16%;--s:.9;--d:15s">规则即生路</span>
+      <span style="--x:82%;--y:12%;--s:1.2;--d:18s">不可名状</span>
+      <span style="--x:12%;--y:72%;--s:1.05;--d:21s">与鬼同行</span>
+      <span style="--x:86%;--y:64%;--s:.8;--d:17s">灵异档案</span>
+      <span style="--x:72%;--y:83%;--s:1.1;--d:23s">厉鬼无法被杀死</span>
+      <span style="--x:20%;--y:38%;--s:.7;--d:19s">驾驭厉鬼的人，终将被厉鬼吞噬</span>
+      <span style="--x:64%;--y:30%;--s:.75;--d:16s">洞察规律</span>
+      <span style="--x:36%;--y:88%;--s:.62;--d:22s">封印解除</span>
+    </div>
+    <div class="login-vignette" aria-hidden="true"></div>
+
+    <header class="login-topbar">
+      <div class="login-brand">
+        <svg class="brand-emblem" aria-hidden="true"><use href="#i-emblem"></use></svg>
+        <div>
+          <b>G.H.Q. GHOST PROTOCOL</b>
+          <span>全球灵异事件处理总部 · 加密终端</span>
+        </div>
+      </div>
+      <div class="secure-pill"><i></i>SECURE CHANNEL / AES-4096</div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-card" id="login-card">
+        <i class="card-corner tl" aria-hidden="true"></i>
+        <i class="card-corner tr" aria-hidden="true"></i>
+        <i class="card-corner bl" aria-hidden="true"></i>
+        <i class="card-corner br" aria-hidden="true"></i>
+
+        <div class="login-emblem-wrap">
+          <span class="login-emblem-ring" aria-hidden="true"></span>
+          <svg class="login-emblem" aria-hidden="true"><use href="#i-emblem"></use></svg>
+        </div>
+        <p class="login-eyebrow">GLOBAL STRANGE EVENT HANDLING HEADQUARTERS</p>
+        <h1 class="login-title" id="login-title">驭鬼者协会</h1>
+        <p class="login-sub">全球灵异事件处理总部 · 内部指挥系统</p>
+        <div class="login-classify"><span></span><i>机密等级 · 绝密</i><span></span></div>
+
+        <form class="login-form" id="login-form" novalidate>
+          <label class="field" for="login-account">
+            <span class="field-label"><b>驭鬼者编号</b><em>AGENT ID</em></span>
+            <span class="field-wrap">
+              <svg class="field-icon" aria-hidden="true"><use href="#i-user"></use></svg>
+              <input id="login-account" name="account" type="text" autocomplete="username" spellcheck="false" value="驭鬼者001" placeholder="请输入驭鬼者编号">
+              <span class="field-badge" id="account-badge">已登记</span>
+            </span>
+          </label>
+
+          <label class="field" for="login-password">
+            <span class="field-label"><b>灵契密钥</b><em>ACCESS KEY</em></span>
+            <span class="field-wrap">
+              <svg class="field-icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" inputmode="numeric" maxlength="12" placeholder="请输入灵契密钥">
+              <button class="field-eye" id="toggle-password" type="button" aria-label="显示密钥" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#i-eye" id="eye-use"></use></svg>
+              </button>
+            </span>
+          </label>
+
+          <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+          <div class="login-assist">
+            <span>灵契锚点已绑定本机</span>
+            <button type="button" class="link-btn" id="forgot-key">忘记密钥？</button>
+          </div>
+          <p class="login-hint" id="login-hint" hidden>总部备注：本机演示灵契密钥为 <b>749</b>，请勿向未授权者透露。</p>
+
+          <button class="btn-login" id="login-btn" type="submit">
+            <span class="btn-login-label">进 入 总 部</span>
+            <em>ENTER COMMAND</em>
+            <i class="btn-login-spinner" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="login-foot">
+          <span><i></i>加密隧道已建立</span>
+          <span>节点 HQ-07 / 延迟 12ms</span>
+        </div>
+      </div>
+      <p class="login-warning">警告：未经授权的灵契校验将触发反噬 · 本站内容均为虚构，请勿当真</p>
+    </main>
+
+    <footer class="login-footer">
+      <span>© 2026 G.H.Q. COMMAND</span>
+      <span>管理驭鬼者 · 处理灵异事件 · 封印厉鬼 · 维护人类社会安全</span>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       SCREEN 3 · 指挥中心
+  ============================================================= -->
+  <section class="screen screen-app" id="screen-app" hidden aria-label="全球灵异事件监控中心">
+    <div class="app-bg" aria-hidden="true"></div>
+
+    <header class="app-topbar">
+      <div class="app-brand">
+        <svg class="brand-emblem" aria-hidden="true"><use href="#i-emblem"></use></svg>
+        <div class="app-brand-text">
+          <h1>驭鬼者协会</h1>
+          <span>G.H.Q. GHOST PROTOCOL</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <span class="center-label">全球灵异事件监控中心<em>GLOBAL ANOMALY COMMAND</em></span>
+        <span class="topbar-sep"></span>
+        <div class="app-clock">
+          <b id="clock-time">--:--:--</b>
+          <span id="clock-date">----.--.-- / --</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="mobile-panel-btn" id="btn-drawer-left" type="button" aria-label="打开全球态势面板">
+          <svg aria-hidden="true"><use href="#i-panel-left"></use></svg>
+        </button>
+        <div class="net-status"><i></i><span>灵脉在线</span><b id="header-online">3,207</b></div>
+        <button class="icon-btn" id="sound-btn" type="button" aria-label="开启环境音" aria-pressed="false" title="环境音">
+          <svg aria-hidden="true"><use href="#i-sound-off" id="sound-use"></use></svg>
+        </button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="全屏" title="全屏">
+          <svg aria-hidden="true"><use href="#i-expand"></use></svg>
+        </button>
+        <div class="agent-chip">
+          <span class="agent-seal" aria-hidden="true">驭</span>
+          <div><b>驭鬼者001</b><span>甲等 · 在线</span></div>
+        </div>
+        <button class="icon-btn danger" id="logout-btn" type="button" aria-label="切断灵契并退出" title="切断灵契">
+          <svg aria-hidden="true"><use href="#i-logout"></use></svg>
+        </button>
+        <button class="mobile-panel-btn" id="btn-drawer-right" type="button" aria-label="打开事件档案面板">
+          <svg aria-hidden="true"><use href="#i-panel-right"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="alert-strip" role="status">
+      <span class="alert-tag"><i></i>S级警报</span>
+      <span class="alert-text" id="alert-text">09·28 归墟低语 · 东海外海灵异裂隙持续扩张，沿海 12 座城市进入静默状态。</span>
+      <span class="alert-side"><b>灵潮周期</b> DAY 03 / 09·28</span>
+    </div>
+
+    <main class="command-main">
+      <!-- LEFT -->
+      <aside class="panel panel-left" id="panel-left" aria-label="全球态势">
+        <button class="panel-close" type="button" data-close-panel aria-label="关闭面板"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+        <div class="panel-head">
+          <div><span class="panel-kicker">GLOBAL STATUS</span><h2>全球态势</h2></div>
+          <span class="live-badge"><i></i>实时</span>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-label">监测节点</span>
+            <b class="stat-value" id="stat-nodes">1,284</b>
+            <span class="stat-sub">覆盖 196 个国家 / 地区</span>
+          </article>
+          <article class="stat-card is-danger">
+            <span class="stat-label">活跃灵异</span>
+            <b class="stat-value" id="stat-active">--</b>
+            <span class="stat-sub"><i class="mini-dot"></i>持续扩散中</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">已镇压</span>
+            <b class="stat-value" id="stat-sealed">9,461</b>
+            <span class="stat-sub">本周期 +37</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">在线驭鬼者</span>
+            <b class="stat-value" id="stat-online">3,207</b>
+            <span class="stat-sub">甲等以上 412</span>
+          </article>
+        </div>
+
+        <section class="panel-section">
+          <div class="section-title"><h3>威胁等级分布</h3><span id="threat-total">共 0 起</span></div>
+          <div class="threat-list">
+            <div class="threat-row" data-level="S"><span class="threat-level is-s">S</span><span class="threat-bar"><i></i></span><b id="count-S">0</b></div>
+            <div class="threat-row" data-level="A"><span class="threat-level is-a">A</span><span class="threat-bar"><i></i></span><b id="count-A">0</b></div>
+            <div class="threat-row" data-level="B"><span class="threat-level is-b">B</span><span class="threat-bar"><i></i></span><b id="count-B">0</b></div>
+            <div class="threat-row" data-level="C"><span class="threat-level is-c">C</span><span class="threat-bar"><i></i></span><b id="count-C">0</b></div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title"><h3>监测筛选</h3><span>FILTER</span></div>
+          <div class="filter-row" role="group" aria-label="按状态筛选">
+            <button class="chip is-active" type="button" data-status-filter="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-status-filter="pending" aria-pressed="false">待处理</button>
+            <button class="chip" type="button" data-status-filter="active" aria-pressed="false">处理中</button>
+            <button class="chip" type="button" data-status-filter="sealed" aria-pressed="false">已镇压</button>
+          </div>
+          <div class="filter-row filter-levels" role="group" aria-label="按等级筛选">
+            <button class="chip is-active" type="button" data-level-filter="all" aria-pressed="true">全部等级</button>
+            <button class="chip" type="button" data-level-filter="S" aria-pressed="false">S</button>
+            <button class="chip" type="button" data-level-filter="A" aria-pressed="false">A</button>
+            <button class="chip" type="button" data-level-filter="B" aria-pressed="false">B</button>
+            <button class="chip" type="button" data-level-filter="C" aria-pressed="false">C</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title"><h3>异常热点</h3><button class="text-action" id="hotspot-reset" type="button">重置视图</button></div>
+          <div class="hotspot-list" id="hotspot-list"></div>
+        </section>
+
+        <section class="panel-section agent-section">
+          <div class="section-title"><h3>驭鬼者状态</h3><span>AGENT</span></div>
+          <div class="agent-id-row">
+            <span class="agent-seal" aria-hidden="true">驭</span>
+            <div><b>驭鬼者001</b><span>甲等 · GHQ-A-0928</span></div>
+            <span class="agent-online">在线</span>
+          </div>
+          <div class="meter-row"><span>灵契稳定度</span><b>86%</b></div>
+          <div class="meter"><i style="width:86%"></i></div>
+          <div class="meter-row"><span>厉鬼污染度</span><b class="danger-text">12%</b></div>
+          <div class="meter is-danger"><i style="width:12%"></i></div>
+          <div class="agent-meta"><span>已驾驭：<b>无面 · 三阶</b></span><span>值班时长 <b id="duty-time">04:17:32</b></span></div>
+        </section>
+      </aside>
+
+      <!-- CENTER -->
+      <section class="globe-stage" id="globe-stage" tabindex="0" aria-label="全球灵异监测地球模型。拖拽旋转，滚轮缩放，点击红色标记查看灵异事件。">
+        <canvas id="globe-canvas" aria-hidden="true"></canvas>
+
+        <div class="stage-loading" id="stage-loading">
+          <span class="loading-ring" aria-hidden="true"></span>
+          <b>正在同步全球监测数据</b>
+          <em>SYNCING GLOBAL ANOMALY GRID…</em>
+        </div>
+
+        <div class="hud hud-tl">
+          <span class="hud-kicker">GLOBAL ANOMALY GRID</span>
+          <b>全球灵异监测网</b>
+          <span class="hud-status"><i></i>LIVE · <span id="hud-nodes">1,284</span> 节点</span>
+          <span class="hud-touch">拖拽旋转 · 双指缩放 · 点击红点</span>
+        </div>
+
+        <div class="stage-controls" aria-label="地球视图控制">
+          <button class="stage-btn" id="zoom-in" type="button" aria-label="放大"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          <button class="stage-btn" id="zoom-out" type="button" aria-label="缩小"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
+          <button class="stage-btn" id="zoom-reset" type="button" aria-label="返回全球视图"><svg aria-hidden="true"><use href="#i-target"></use></svg></button>
+        </div>
+
+        <div class="focus-pill" id="focus-pill" hidden>
+          <span class="focus-pulse" aria-hidden="true"></span>
+          <span>已锁定</span>
+          <b id="focus-name">东海外海</b>
+          <button id="focus-back" type="button">返回全球</button>
+        </div>
+
+        <div class="hud hud-bl">
+          <div><span>观测中心</span><b id="hud-coords">N 00°00′ / E 000°00′</b></div>
+          <div><span>ZOOM</span><b id="zoom-readout">1.00×</b></div>
+        </div>
+
+        <div class="hud hud-br">
+          <div class="legend-row"><i class="legend-dot"></i>灵异事件</div>
+          <div class="legend-row"><i class="legend-wave"></i>扩散波纹</div>
+          <div class="globe-hint">拖拽旋转 · 滚轮缩放 · 点击红点</div>
+        </div>
+
+        <div class="globe-tip" id="globe-tip" hidden></div>
+        <div class="stage-frame" aria-hidden="true"></div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="panel panel-right" id="panel-right" aria-label="事件档案与任务">
+        <button class="panel-close" type="button" data-close-panel aria-label="关闭面板"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+        <div class="panel-head">
+          <div><span class="panel-kicker">INCIDENT DOSSIER</span><h2>事件档案</h2></div>
+          <span class="paper-stamp mini">机密</span>
+        </div>
+
+        <article class="incident-card" id="incident-card">
+          <div class="incident-tags">
+            <span class="incident-code" id="incident-code">GHQ-0928-S01</span>
+            <span class="tag-group"><span class="level-tag is-s" id="incident-level">S级</span><span class="status-tag is-pending" id="incident-status">待处理</span></span>
+          </div>
+          <h3 class="incident-title" id="incident-title">9·28 归墟低语</h3>
+          <p class="incident-location">
+            <svg aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span id="incident-location">东海外海 · 归墟裂隙</span>
+            <em id="incident-coords">N30.23° / E122.47°</em>
+          </p>
+
+          <dl class="incident-meta">
+            <div><dt>发生时间</dt><dd id="incident-time">09.28 / 03:17</dd></div>
+            <div><dt>异常类型</dt><dd id="incident-type">规则类认知污染</dd></div>
+            <div><dt>扩散范围</dt><dd id="incident-spread">半径 42 km</dd></div>
+            <div><dt>危险等级</dt><dd id="incident-risk">V / V</dd></div>
+          </dl>
+          <div class="risk-strip" id="risk-strip" aria-label="危险等级 5 级"><i></i><i></i><i></i><i></i><i></i></div>
+
+          <p class="incident-desc" id="incident-desc">凌晨 03:17，东海外海 12 座监测浮标同时失联。检测到低频钟声沿洋流扩散，所有录音在回放时只剩下一句被倒放的低语。</p>
+
+          <div class="rule-box">
+            <span>厉鬼规律 / RULE</span>
+            <p id="incident-rule">钟声响起后的第十三次心跳内，不得回头；不得回答任何以你名字发出的呼唤。</p>
+          </div>
+
+          <div class="incident-reward"><span>镇压奖励</span><b id="incident-reward">+300 阴德</b></div>
+
+          <button class="btn-accept" id="accept-btn" type="button">
+            <span>接取任务</span><em>ACCEPT MISSION</em>
+          </button>
+
+          <div class="task-progress" id="task-progress" hidden>
+            <div class="task-progress-head"><span id="task-phase">外勤小队正在接近目标</span><b id="task-percent">0%</b></div>
+            <div class="progress-track"><i id="task-progress-bar"></i></div>
+            <p class="task-hint">镇压进度由外勤小队自动推进 · 请保持灵契稳定</p>
+          </div>
+        </article>
+
+        <section class="mission-section">
+          <div class="section-title"><h3>任务档案</h3><span id="mission-count">0 项任务</span></div>
+          <div class="mission-list" id="mission-list">
+            <p class="empty-state">尚未接取任务</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="logbar">
+      <div class="log-title">监控日志<span>LIVE FEED</span></div>
+      <div class="log-stream" id="log-stream" aria-live="off"></div>
+      <div class="log-meta">
+        <span>最后同步 <b id="sync-time">--:--:--</b></span>
+        <span>数据完整性 <b>99.8%</b></span>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  </section>
+
+  <!-- ============================================================
+       OVERLAYS
+  ============================================================= -->
+  <div class="glitch-flash" id="glitch-flash" aria-hidden="true"></div>
+
+  <div class="boot-overlay" id="boot-overlay" hidden>
+    <div class="boot-inner">
+      <svg class="boot-emblem" aria-hidden="true"><use href="#i-emblem"></use></svg>
+      <p class="boot-kicker">G.H.Q. SECURE BOOT</p>
+      <h2 class="boot-title">正在接入总部内网</h2>
+      <div class="boot-lines" id="boot-lines"></div>
+      <div class="boot-track"><i id="boot-progress"></i></div>
+      <div class="boot-foot"><span id="boot-percent">0%</span><span>NODE HQ-07 / 0x0928</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="briefing-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+      <button class="paper-close" type="button" data-close-modal aria-label="关闭简报"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div class="paper-topline"><span>G.H.Q. INTERNAL BRIEFING</span><span>NO. 0928-S01</span></div>
+      <span class="paper-stamp">绝密</span>
+      <p class="paper-kicker">全球灵异事件处理总部 · 内部简报</p>
+      <h2 id="briefing-title">9·28 归墟低语</h2>
+      <div class="paper-meta"><span>S 级异常</span><span>东海外海</span><span>09.28 / 03:17</span></div>
+      <p class="paper-text">凌晨 03:17，东海外海 12 座监测浮标同时失联。随后 6 小时内，沿海 6 座城市共 4,317 人声称听见同一段海底钟声。所有录音回放后，只剩下一句被倒放的低语：<b>「还差一个。」</b></p>
+      <blockquote class="paper-quote">“钟声响起后的第十三次心跳内，不得回头；<br>不得回答任何以你名字发出的呼唤。”</blockquote>
+      <p class="paper-warn"><b>行动建议</b> 总部已将 9·28 事件列为本周期最高优先级。请驭鬼者001立即查阅完整档案，并决定是否接取镇压任务。</p>
+      <div class="paper-actions">
+        <button class="btn-paper-dark" id="briefing-open" type="button">查阅完整档案 <span>→</span></button>
+        <button class="btn-paper-ghost" type="button" data-close-modal>稍后处理</button>
+      </div>
+      <div class="paper-foot"><span>管理驭鬼者 · 处理灵异事件 · 封印厉鬼</span><span>SEQ. 2026-0928-001</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="logout-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="paper-modal paper-modal-sm" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+      <button class="paper-close" type="button" data-close-modal aria-label="关闭确认"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <div class="paper-topline"><span>G.H.Q. ACCESS CONTROL</span><span>LOGOUT / 001</span></div>
+      <span class="paper-stamp is-red">切断</span>
+      <p class="paper-kicker">灵契连接 · 主动断开申请</p>
+      <h2 id="logout-title">确认切断灵契？</h2>
+      <p class="paper-text">断开后，本地监测画面将立即失效。未完成的任务会由总部重新分配，当前值班记录将被归档。</p>
+      <div class="paper-actions">
+        <button class="btn-paper-red" id="logout-confirm" type="button">确认切断</button>
+        <button class="btn-paper-ghost" type="button" data-close-modal>维持连接</button>
+      </div>
+      <div class="paper-foot"><span>本操作不会清除本地事件档案</span><span>SECURE LOGOUT</span></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">本系统需要启用 JavaScript 才能接入总部内网。</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
